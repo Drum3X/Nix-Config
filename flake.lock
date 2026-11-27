@@ -209,26 +209,6 @@
         "type": "github"
       }
     },
-    "oneclient": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795742630,
-        "narHash": "sha256-UdOA/j08tjJQa7GRF1F5+ooQRAmTKX3TlbIKO/WUpTE=",
-        "owner": "Polyfrost",
-        "repo": "OneLauncher",
-        "rev": "a029e6f9c23d6831d82dc57f588d305472c1c6c0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Polyfrost",
-        "repo": "OneLauncher",
-        "type": "github"
-      }
-    },
     "plasma-manager": {
       "inputs": {
         "home-manager": [
@@ -261,7 +241,6 @@
         "llm-agents": "llm-agents",
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs_2",
-        "oneclient": "oneclient",
         "plasma-manager": "plasma-manager"
       }
     },

@@ -30,13 +30,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # OneClient (github.com/Polyfrost/OneLauncher): upstream's own Nix package,
-    # kept current by their updater; nixpkgs has none yet.
-    oneclient = {
-      url = "github:Polyfrost/OneLauncher";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Weekly prebuilt nix-index database: `, foo` runs foo without installing
     # it, and command-not-found names the package that has it.
     nix-index-database = {
