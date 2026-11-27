@@ -65,6 +65,25 @@ in
       repeatRate = 40;
     };
 
+    # Flat profile: no pointer acceleration, so aim in games follows hand
+    # movement one to one. The speeds are the ones set in System Settings.
+    input.mice = [
+      {
+        name = "CX 2.4G Wireless Receiver Mouse";
+        vendorId = "3554";
+        productId = "fa09";
+        acceleration = 0.0;
+        accelerationProfile = "none";
+      }
+      {
+        name = "VXE VXE Mouse 1K Dongle Mouse";
+        vendorId = "373b";
+        productId = "1085";
+        acceleration = -0.4;
+        accelerationProfile = "none";
+      }
+    ];
+
     # Meta on its own: a plain global shortcut since Plasma 6.8 (kwinrc
     # ModifierOnlyShortcuts is gone). The application launcher gave it up.
     krunner.shortcuts.launch = [
