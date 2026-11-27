@@ -7,8 +7,7 @@
 {
   # Games run on the Intel iGPU unless offloaded: in Steam, set a game's launch
   # options to `nvidia-offload gamemoderun %command%`; in Prism Launcher, tick
-  # "Use discrete GPU" and "Enable Feral GameMode"; start Lunar Client with
-  # `nvidia-offload lunarclient`.
+  # "Use discrete GPU" and "Enable Feral GameMode".
   config = lib.mkIf config.my.gaming.enable {
     programs.steam = {
       enable = true;
@@ -22,8 +21,6 @@
       extraGroups = [ "gamemode" ];
       packages = [
         pkgs.prismlauncher
-        # Minecraft PvP client for Hypixel (1.8.9 and newer).
-        pkgs.lunar-client
       ];
     };
   };
