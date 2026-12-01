@@ -14,6 +14,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Secure Boot: systemd-boot with signed unified kernel images. Pinned to a
+    # release tag; it has no binary cache, so lzbt builds locally either way.
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # F-Dpi (github.com/Drum3X/F-DPI): sing-box proxy and zapret DPI bypass.
     f-dpi = {
       url = "github:Drum3X/F-DPI";

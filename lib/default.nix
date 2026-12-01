@@ -20,6 +20,7 @@
 
         inputs.disko.nixosModules.disko
         inputs.home-manager.nixosModules.home-manager
+        inputs.lanzaboote.nixosModules.lanzaboote
 
         ../modules/nixos
         ../hosts/${hostName}
