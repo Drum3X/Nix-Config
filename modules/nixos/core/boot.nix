@@ -19,8 +19,10 @@
     lanzaboote = {
       enable = true;
       pkiBundle = "/var/lib/sbctl";
-      publicKeyFile = config.my.secureBootKeys + "/keys/db/db.pem";
-      privateKeyFile = config.my.secureBootKeys + "/keys/db/db.key";
+      # Interpolated, so the keys are copied to the store and kept with the
+      # system; a bare path only names the flake source, which may not exist.
+      publicKeyFile = "${config.my.secureBootKeys}/keys/db/db.pem";
+      privateKeyFile = "${config.my.secureBootKeys}/keys/db/db.key";
       configurationLimit = 10;
     };
 
