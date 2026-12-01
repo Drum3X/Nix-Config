@@ -13,6 +13,11 @@
     ];
   };
 
+  # Coding agents run switch, sbctl and the like without a password prompt
+  # (the owner's choice, for speed): anything running as this user can become
+  # root.
+  security.sudo.wheelNeedsPassword = false;
+
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
