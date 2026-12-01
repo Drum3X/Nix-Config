@@ -1,17 +1,26 @@
-{ lib, pkgs, ... }: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+{
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
 
     loader.efi.canTouchEfiVariables = true;
 
     # Secure Boot through lanzaboote, which replaces the systemd-boot module.
-    # The signing keys live only in /var/lib/sbctl; a reinstall makes new ones
-    # and enrolls them again. Windows, on another disk, starts from the
-    # firmware's boot menu (F12).
+    # Secure Boot is on only because Vanguard needs it, so the keys enrolled in
+    # the firmware sit in this public repo on purpose: a reinstall signs with
+    # them and needs no re-enrollment. Windows, on another disk, starts from
+    # the firmware's boot menu (F12).
     loader.systemd-boot.enable = lib.mkForce false;
     lanzaboote = {
       enable = true;
       pkiBundle = "/var/lib/sbctl";
+      publicKeyFile = config.my.secureBootKeys + "/keys/db/db.pem";
+      privateKeyFile = config.my.secureBootKeys + "/keys/db/db.key";
       configurationLimit = 10;
     };
 
@@ -31,4 +40,7 @@
   zramSwap.enable = true;
 
   environment.systemPackages = [ pkgs.sbctl ];
+
+  # sbctl itself (status, verify, enroll-keys) reads /var/lib/sbctl.
+  systemd.tmpfiles.rules = [ "C /var/lib/sbctl - - - - ${config.my.secureBootKeys}" ];
 }

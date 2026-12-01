@@ -7,6 +7,7 @@
   my = {
     user = "drum3x";
     flakePath = "/home/drum3x/Config";
+    secureBootKeys = ./secureboot;
 
     desktop.enable = true;
     gaming.enable = true;

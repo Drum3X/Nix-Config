@@ -61,14 +61,10 @@ another disk:
 nix --experimental-features "nix-command flakes" run github:nix-community/disko -- --mode destroy,format,mount hosts/nitro/disko.nix
 ```
 
-Secure Boot (lanzaboote) signs the boot files at install time, so the keys
-must be in place first. The installer ISO is not signed: turn Secure Boot off
-in the firmware until the end. The keys are not backed up anywhere, so every
-install creates new ones and enrolls them after the first boot:
-
-```bash
-nix run nixpkgs#sbctl -- create-keys --disable-landlock -e /mnt/var/lib/sbctl/keys -d /mnt/var/lib/sbctl/GUID
-```
+The installer ISO is not signed: turn Secure Boot off in the firmware before
+installing and back on after the first boot. The boot files are signed with the
+keys in `hosts/nitro/secureboot`, which are the ones enrolled in the firmware,
+so nothing else is needed.
 
 Install and set the password:
 
@@ -84,19 +80,19 @@ git clone https://github.com/drum3x/nix-config ~/Config
 sudo nixos-rebuild switch --flake ~/Config#nitro
 ```
 
-Firmware entry for the boot menu: it is not created on the switch from GRUB,
-and nixos-install may leave it out too (check with `efibootmgr`):
+`bootctl status` should show `Secure Boot: enabled (user)`. Windows is not in
+the systemd-boot menu: start it from the firmware's boot menu (F12). If the
+firmware does not find systemd-boot, add its entry:
 
 ```bash
 sudo efibootmgr --create --disk /dev/disk/by-id/nvme-BG6_KIOXIA_512GB_ZE3CTETUZ2G1 --part 1 --label "Linux Boot Manager" --loader '\EFI\systemd\systemd-bootx64.efi'
 ```
 
-Enroll the new keys: put the firmware in Setup Mode (Acer: set a Supervisor
-Password, then "Erase all Secure Boot Settings"), then run
-`sudo sbctl enroll-keys --microsoft` and `fwupdmgr update` (the erase also clears
-the dbx), and turn Secure Boot on. `bootctl status` shows `enabled (user)`.
-Windows is not in the systemd-boot menu: start it from the firmware's boot
-menu (F12).
+Only if the firmware lost the keys (a BIOS reset brings back Acer's): enter
+Setup Mode with "Erase all Secure Boot Settings" (needs a Supervisor Password)
+and leave Secure Boot off, since turning it on with no keys restores Acer's;
+then run `sudo sbctl enroll-keys --microsoft`, update the dbx with
+`fwupdmgr update`, and turn Secure Boot on.
 
 From then on, `nh os switch` (or `just switch` in the repo) does the same and shows the package
 diff before activating. `just` lists the other commands (diff, test, up, check).

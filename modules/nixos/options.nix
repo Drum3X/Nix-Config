@@ -21,6 +21,11 @@ in
       description = "Where this repository is checked out on the machine.";
     };
 
+    secureBootKeys = mkOption {
+      type = types.path;
+      description = "sbctl's key directory (GUID, keys/) for this machine's firmware.";
+    };
+
     desktop.enable = mkEnableOption "the KDE Plasma desktop and SDDM";
 
     gaming.enable = mkEnableOption "Steam, GameMode, Prism Launcher and Lunar Client";

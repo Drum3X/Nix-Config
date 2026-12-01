@@ -60,14 +60,9 @@ diskte olmalı:
 nix --experimental-features "nix-command flakes" run github:nix-community/disko -- --mode destroy,format,mount hosts/nitro/disko.nix
 ```
 
-Secure Boot (lanzaboote) açılış dosyalarını kurulum sırasında imzalar, bu yüzden
-anahtarlar önceden yerinde olmalı. Kurulum ISO'su imzalı değil: kurulum bitene
-kadar firmware'de Secure Boot'u kapat. Anahtarlar hiçbir yere yedeklenmiyor, bu
-yüzden her kurulumda yenileri üretilir ve ilk açılıştan sonra firmware'e yüklenir:
-
-```bash
-nix run nixpkgs#sbctl -- create-keys --disable-landlock -e /mnt/var/lib/sbctl/keys -d /mnt/var/lib/sbctl/GUID
-```
+Kurulum ISO'su imzalı değil: kurmadan önce firmware'de Secure Boot'u kapat, ilk
+açılıştan sonra tekrar aç. Açılış dosyaları `hosts/nitro/secureboot`'taki
+anahtarlarla imzalanır; firmware'e yüklü olanlar bunlar, başka bir şey gerekmez.
 
 Kur ve şifreyi belirle:
 
@@ -83,19 +78,19 @@ git clone https://github.com/drum3x/nix-config ~/Config
 sudo nixos-rebuild switch --flake ~/Config#nitro
 ```
 
-Açılış menüsü için firmware girişi: GRUB'dan geçişte oluşmuyor, nixos-install
-de eklemeyebilir (`efibootmgr` ile kontrol et):
+`bootctl status` `Secure Boot: enabled (user)` göstermeli. Windows systemd-boot
+menüsünde yok: firmware'in boot menüsünden (F12) açılır. Firmware systemd-boot'u
+bulamazsa girişini ekle:
 
 ```bash
 sudo efibootmgr --create --disk /dev/disk/by-id/nvme-BG6_KIOXIA_512GB_ZE3CTETUZ2G1 --part 1 --label "Linux Boot Manager" --loader '\EFI\systemd\systemd-bootx64.efi'
 ```
 
-Yeni anahtarları firmware'e yükle: firmware'i Setup Mode'a al (Acer: Supervisor
-Password belirle, sonra "Erase all Secure Boot Settings"), ardından
-`sudo sbctl enroll-keys --microsoft` ve `fwupdmgr update` çalıştır (silme işlemi
-dbx'i de temizler) ve Secure Boot'u aç. `bootctl status` `enabled (user)`
-göstermeli. Windows systemd-boot menüsünde yok: firmware'in boot menüsünden (F12)
-açılır.
+Yalnızca firmware anahtarları kaybettiyse (BIOS sıfırlaması Acer'ınkileri geri
+getirir): "Erase all Secure Boot Settings" ile Setup Mode'a geç (Supervisor
+Password ister) ve Secure Boot'u kapalı bırak, çünkü anahtarlar boşken açmak
+Acer'ınkileri geri yükler; sonra `sudo sbctl enroll-keys --microsoft` çalıştır,
+dbx'i `fwupdmgr update` ile güncelle ve Secure Boot'u aç.
 
 Sonrasında `nh os switch` (repoda `just switch`) aynı işi yapar ve uygulamadan önce paket
 farkını gösterir. `just` diğer komutları listeler (diff, test, up, check).
