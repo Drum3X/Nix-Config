@@ -10,6 +10,20 @@
 
     loader.efi.canTouchEfiVariables = true;
 
+    # No boot menu: NixOS is the only entry (Windows is on F12). Holding Space
+    # while it starts still shows the menu, for older generations.
+    loader.timeout = 0;
+
+    # Splash from the firmware's logo to SDDM. bgrt keeps the Acer logo on
+    # screen, and the quiet flags keep kernel and systemd lines off it.
+    plymouth.enable = true;
+    consoleLogLevel = 3;
+    kernelParams = [
+      "quiet"
+      "udev.log_level=3"
+      "systemd.show_status=auto"
+    ];
+
     # Secure Boot through lanzaboote, which replaces the systemd-boot module.
     # Secure Boot is on only because Vanguard needs it, so the keys enrolled in
     # the firmware sit in this public repo on purpose: a reinstall signs with
