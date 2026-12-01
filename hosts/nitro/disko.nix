@@ -1,6 +1,6 @@
 { ... }: {
-  # The whole NVMe belongs to NixOS. Windows is on a different disk; its boot
-  # manager is mirrored into this ESP (my.boot.windowsEsp).
+  # The whole NVMe belongs to NixOS. Windows is on a different disk, with its
+  # own ESP; it starts from the firmware's boot menu (F12).
   disko.devices.disk.main = {
     # By id, not /dev/nvme0n1: the two NVMe drives swap names between boots,
     # and the other one holds Windows.

@@ -62,19 +62,12 @@ nix --experimental-features "nix-command flakes" run github:nix-community/disko 
 
 Secure Boot (lanzaboote) açılış dosyalarını kurulum sırasında imzalar, bu yüzden
 anahtarlar önceden yerinde olmalı. Kurulum ISO'su imzalı değil: kurulum bitene
-kadar firmware'de Secure Boot'u kapat. `/var/lib/sbctl` yedeğin varsa (firmware'e
-zaten yüklenmiş anahtarlar) onu geri kopyala; yoksa yeni anahtar üret ve ilk
-açılıştan sonra firmware'e yeniden yükle:
+kadar firmware'de Secure Boot'u kapat. Anahtarlar hiçbir yere yedeklenmiyor, bu
+yüzden her kurulumda yenileri üretilir ve ilk açılıştan sonra firmware'e yüklenir:
 
 ```bash
-mkdir -p /mnt/var/lib && cp -a /yedek/yolu/sbctl /mnt/var/lib/
-# ya da
 nix run nixpkgs#sbctl -- create-keys --disable-landlock -e /mnt/var/lib/sbctl/keys -d /mnt/var/lib/sbctl/GUID
 ```
-
-Windows da yeniden kurulduysa ESP'sinin PARTUUID'si değişir: yenisini
-`my.boot.windowsEsp`'ye yaz (`lsblk -o NAME,PARTUUID`), yoksa Windows açılış
-menüsünde görünmez.
 
 Kur ve şifreyi belirle:
 
@@ -97,11 +90,12 @@ de eklemeyebilir (`efibootmgr` ile kontrol et):
 sudo efibootmgr --create --disk /dev/disk/by-id/nvme-BG6_KIOXIA_512GB_ZE3CTETUZ2G1 --part 1 --label "Linux Boot Manager" --loader '\EFI\systemd\systemd-bootx64.efi'
 ```
 
-Yeni anahtar ürettiysen firmware'e yükle: firmware'i Setup Mode'a al (Acer:
-Supervisor Password belirle, sonra "Erase all Secure Boot Settings"), ardından
+Yeni anahtarları firmware'e yükle: firmware'i Setup Mode'a al (Acer: Supervisor
+Password belirle, sonra "Erase all Secure Boot Settings"), ardından
 `sudo sbctl enroll-keys --microsoft` ve `fwupdmgr update` çalıştır (silme işlemi
 dbx'i de temizler) ve Secure Boot'u aç. `bootctl status` `enabled (user)`
-göstermeli.
+göstermeli. Windows systemd-boot menüsünde yok: firmware'in boot menüsünden (F12)
+açılır.
 
 Sonrasında `nh os switch` (repoda `just switch`) aynı işi yapar ve uygulamadan önce paket
 farkını gösterir. `just` diğer komutları listeler (diff, test, up, check).

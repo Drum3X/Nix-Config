@@ -1,22 +1,13 @@
-{
-  config,
-  lib,
-  pkgs,
-  utils,
-  ...
-}:
-let
-  windowsEsp = config.my.boot.windowsEsp;
-  windowsEspUnit = "${utils.escapeSystemdPath windowsEsp}.device";
-in
-{
+{ lib, pkgs, ... }: {
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
 
     loader.efi.canTouchEfiVariables = true;
 
     # Secure Boot through lanzaboote, which replaces the systemd-boot module.
-    # The signing keys live in /var/lib/sbctl, outside git and snapper.
+    # The signing keys live only in /var/lib/sbctl; a reinstall makes new ones
+    # and enrolls them again. Windows, on another disk, starts from the
+    # firmware's boot menu (F12).
     loader.systemd-boot.enable = lib.mkForce false;
     lanzaboote = {
       enable = true;
@@ -40,31 +31,4 @@ in
   zramSwap.enable = true;
 
   environment.systemPackages = [ pkgs.sbctl ];
-
-  # systemd-boot lists Windows only when its boot manager is on the same ESP,
-  # and lanzaboote has no entries for another disk. So Windows' EFI/Microsoft
-  # is mirrored here whenever its ESP appears; the copy is Microsoft-signed,
-  # and refreshing it each boot follows Windows' own boot manager updates.
-  systemd.services.windows-boot-files = lib.mkIf (windowsEsp != null) {
-    description = "Copy the Windows boot manager to the NixOS ESP";
-    wantedBy = [ windowsEspUnit ];
-    after = [ windowsEspUnit ];
-    unitConfig.RequiresMountsFor = config.boot.loader.efi.efiSysMountPoint;
-    path = [
-      pkgs.util-linux
-      pkgs.rsync
-    ];
-    serviceConfig = {
-      Type = "oneshot";
-      PrivateMounts = true;
-      PrivateTmp = true;
-    };
-    script = ''
-      mkdir /tmp/windows-esp
-      mount -o ro ${windowsEsp} /tmp/windows-esp
-      rsync -r --times --modify-window=1 --delete \
-        /tmp/windows-esp/EFI/Microsoft/ \
-        ${config.boot.loader.efi.efiSysMountPoint}/EFI/Microsoft/
-    '';
-  };
 }

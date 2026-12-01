@@ -63,19 +63,12 @@ nix --experimental-features "nix-command flakes" run github:nix-community/disko 
 
 Secure Boot (lanzaboote) signs the boot files at install time, so the keys
 must be in place first. The installer ISO is not signed: turn Secure Boot off
-in the firmware until the end. If you have a backup of `/var/lib/sbctl` (the
-keys already enrolled in the firmware), copy it back; otherwise create new
-keys and enroll them again after the first boot:
+in the firmware until the end. The keys are not backed up anywhere, so every
+install creates new ones and enrolls them after the first boot:
 
 ```bash
-mkdir -p /mnt/var/lib && cp -a /path/to/backup/sbctl /mnt/var/lib/
-# or
 nix run nixpkgs#sbctl -- create-keys --disable-landlock -e /mnt/var/lib/sbctl/keys -d /mnt/var/lib/sbctl/GUID
 ```
-
-If Windows was reinstalled too, its ESP has a new PARTUUID: put it in
-`my.boot.windowsEsp` (`lsblk -o NAME,PARTUUID`), or Windows is missing from the
-boot menu.
 
 Install and set the password:
 
@@ -98,10 +91,12 @@ and nixos-install may leave it out too (check with `efibootmgr`):
 sudo efibootmgr --create --disk /dev/disk/by-id/nvme-BG6_KIOXIA_512GB_ZE3CTETUZ2G1 --part 1 --label "Linux Boot Manager" --loader '\EFI\systemd\systemd-bootx64.efi'
 ```
 
-With new keys, enroll them: put the firmware in Setup Mode (Acer: set a
-Supervisor Password, then "Erase all Secure Boot Settings"), then run
+Enroll the new keys: put the firmware in Setup Mode (Acer: set a Supervisor
+Password, then "Erase all Secure Boot Settings"), then run
 `sudo sbctl enroll-keys --microsoft` and `fwupdmgr update` (the erase also clears
 the dbx), and turn Secure Boot on. `bootctl status` shows `enabled (user)`.
+Windows is not in the systemd-boot menu: start it from the firmware's boot
+menu (F12).
 
 From then on, `nh os switch` (or `just switch` in the repo) does the same and shows the package
 diff before activating. `just` lists the other commands (diff, test, up, check).
