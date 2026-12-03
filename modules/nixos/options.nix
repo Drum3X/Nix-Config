@@ -46,6 +46,7 @@ in
 
     network = {
       f-dpi.enable = mkEnableOption "F-Dpi, the sing-box proxy and zapret DPI bypass app";
+      warp.enable = mkEnableOption "Cloudflare WARP (warp-svc, warp-cli and its tray app)";
     };
   };
 }

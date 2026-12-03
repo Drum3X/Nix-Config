@@ -18,7 +18,10 @@
       nvidiaBusId = "PCI:1:0:0";
     };
 
-    network.f-dpi.enable = true;
+    network = {
+      f-dpi.enable = true;
+      warp.enable = true;
+    };
   };
 
   # Set once at install time; do not bump it on upgrades.

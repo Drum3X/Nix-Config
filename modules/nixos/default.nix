@@ -22,5 +22,6 @@
     ./dev/agents.nix
 
     ./network/f-dpi.nix
+    ./network/warp.nix
   ];
 }
