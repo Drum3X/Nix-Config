@@ -44,6 +44,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # kwm (github.com/Drum3X/kwm): tiling compositor, the "Plasma (kwm)" session.
+    kwm = {
+      url = "github:Drum3X/kwm";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Plasma settings (shortcuts, virtual desktops) from Home Manager.
     plasma-manager = {
       url = "github:nix-community/plasma-manager";
