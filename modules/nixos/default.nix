@@ -17,7 +17,6 @@
     ./hardware/power.nix
 
     ./desktop/plasma.nix
-    ./desktop/kwm.nix
     ./desktop/gaming.nix
 
     ./dev/agents.nix
