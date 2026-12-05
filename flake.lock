@@ -189,11 +189,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796470361,
-        "narHash": "sha256-k7gyuIYM/zZRw540CU5BQIaJ1R6+AlR9AG1BmTp67ww=",
+        "lastModified": 1796474504,
+        "narHash": "sha256-i2BruzsB8+TrLRHAR+NwR9XBFxj1kOxGlUVpq1GynIE=",
         "owner": "Drum3X",
         "repo": "kwm",
-        "rev": "7d441fcb53b54610ce2240321a23f92ea4ae7f0e",
+        "rev": "645c13ddcf687959582ef305374585349499a778",
         "type": "github"
       },
       "original": {
