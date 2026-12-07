@@ -8,7 +8,8 @@
     # nix-ld instead (modules/nixos/dev/agents.nix).
     claude-desktop.unwrapped
     hermes-desktop
-    # OpenCode 1, the line GitHub still marks latest; OpenCode 2 is in beta.
-    opencode-desktop
+    # Same major line as the CLI (cli.nix): OpenCode 2 converts the shared
+    # database, which OpenCode 1 can no longer read.
+    opencode2-desktop
   ];
 }
