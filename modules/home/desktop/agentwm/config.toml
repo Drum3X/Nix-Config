@@ -13,7 +13,6 @@ repeat_rate = 40
 natural_scroll = true
 
 [input.mouse]
-natural_scroll = true
 accel_profile = "flat"
 accel_speed = 0.0
 
