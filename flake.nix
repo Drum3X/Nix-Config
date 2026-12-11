@@ -31,6 +31,13 @@
     # following nixpkgs: its binary cache only matches its own nixpkgs.
     llm-agents.url = "github:numtide/llm-agents.nix";
 
+    # agentwm (github.com/Drum3X/agentwm): the owner's tiling compositor that agents can
+    # use; the "agentwm" login session.
+    agentwm = {
+      url = "github:Drum3X/agentwm";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Kioku (github.com/Drum3X/kioku): second brain for Claude Code.
     kioku = {
       url = "github:Drum3X/kioku";
