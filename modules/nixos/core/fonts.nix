@@ -1,11 +1,21 @@
 { pkgs, ... }: {
-  # GNOME brings its own UI fonts; these only add scripts and emoji they do
-  # not cover.
+  # The fonts Plasma used to install and pick: Noto for text, Hack for code.
+  # Without them programs fell back to DejaVu Sans and, for monospace, a CJK
+  # font. CJK and emoji cover what Noto Sans does not.
   fonts = {
     packages = with pkgs; [
+      noto-fonts
+      hack-font
       noto-fonts-cjk-sans
       noto-fonts-color-emoji
     ];
+
+    fontconfig.defaultFonts = {
+      sansSerif = [ "Noto Sans" ];
+      serif = [ "Noto Serif" ];
+      monospace = [ "Hack" ];
+      emoji = [ "Noto Color Emoji" ];
+    };
 
     # causes more issues than it solves
     enableDefaultPackages = false;
