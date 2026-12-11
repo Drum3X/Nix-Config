@@ -1,7 +1,6 @@
 # agentwm settings, carried over from the Plasma setup (plasma.nix, tiling.nix). Only what
 # differs from agentwm's own defaults is here; `agentwm check-config` checks this file.
-# Where a Plasma shortcut clashed with an agentwm default, Plasma's won and agentwm's action
-# moved to Mod+Alt.
+# Every action has one key; "none" removes an agentwm default that would duplicate one here.
 
 [input.keyboard]
 layout = "tr,us"
@@ -19,68 +18,73 @@ accel_speed = 0.0
 [layout]
 gap = 12
 outer_gap = 24
+# Mod+N / Mod+Shift+N go through these in this order; the others are not used.
+enabled = ["scrolling", "strip", "master", "dwindle", "monocle", "floating"]
 
 [binds]
 # Programs
 "Mod+Q" = "spawn google-chrome-stable"
 "Mod+Return" = "spawn ptyxis --new-window"
-"Mod+T" = "spawn ptyxis --new-window"
 "Mod+W" = "spawn thunderbird"
 "Mod+E" = "spawn nautilus --new-window"
-"Mod+N" = "spawn kioku capture --gui"
-"Mod+Space" = "spawn fuzzel"
-"Alt+Space" = "spawn fuzzel"
-"Alt+F1" = "spawn fuzzel"
-"Alt+F2" = "spawn fuzzel"
+"Mod+Ctrl+N" = "spawn kioku capture --gui"
 
-# Screenshots: Print and Mod+S a region, Shift+Print and Mod+Shift+S the whole screen.
+# Screenshots: Print a region, Shift+Print the whole screen.
 "Print" = "spawn agentwm-defaults screenshot-region"
-"Mod+S" = "spawn agentwm-defaults screenshot-region"
 "Shift+Print" = "spawn agentwm-defaults screenshot"
-"Mod+Shift+S" = "spawn agentwm-defaults screenshot"
 
 # Windows
 "Mod+D" = "close-window"
-"Alt+F4" = "close-window"
-"Mod+F" = "toggle-full-width"
-"Mod+Page_Up" = "toggle-full-width"
-"Mod+M" = "set-layout monocle"
-"Mod+Z" = "toggle-floating"
-"Mod+Shift+Z" = "none"
 "Mod+Shift+Return" = "promote"
+"Mod+P" = "none"
 "Mod+Shift+I" = "master-count -1"
+"Mod+Alt+E" = "toggle-split"
 "Mod+Ctrl+H" = "adjust-width -0.1"
 "Mod+Ctrl+L" = "adjust-width +0.1"
 "Mod+Ctrl+J" = "adjust-height +0.1"
 "Mod+Ctrl+K" = "adjust-height -0.1"
-"Mod+Backslash" = "next-layout"
+"Mod+Minus" = "none"
+"Mod+Equal" = "none"
+"Mod+Shift+Minus" = "none"
+"Mod+Shift+Equal" = "none"
 
-# Workspaces: Mod+number and Ctrl+F1..F4 show one, Mod+Ctrl+number sends the window there.
+# Focus and moving with H/J/K/L only.
+"Mod+Left" = "none"
+"Mod+Right" = "none"
+"Mod+Up" = "none"
+"Mod+Down" = "none"
+"Mod+Shift+Left" = "none"
+"Mod+Shift+Right" = "none"
+
+# Screens: Mod+Ctrl+Left/Right and Mod+Alt+Up/Down focus one, Mod+Ctrl+Shift+arrow sends
+# the window there.
+"Mod+Alt+Up" = "focus-output-up"
+"Mod+Alt+Down" = "focus-output-down"
+
+# Workspaces: Mod+number shows one, Mod+Ctrl+number sends the window there.
 "Mod+Ctrl+Up" = "focus-workspace-previous"
 "Mod+Ctrl+Down" = "focus-workspace-next"
 "Mod+Shift+Up" = "move-to-workspace-previous"
 "Mod+Shift+Down" = "move-to-workspace-next"
-"Ctrl+F1" = "focus-workspace 1"
-"Ctrl+F2" = "focus-workspace 2"
-"Ctrl+F3" = "focus-workspace 3"
-"Ctrl+F4" = "focus-workspace 4"
+"Mod+Page_Up" = "none"
+"Mod+Page_Down" = "none"
+"Mod+Shift+Page_Up" = "none"
+"Mod+Shift+Page_Down" = "none"
 "Mod+Ctrl+1" = "move-to-workspace 1"
 "Mod+Ctrl+2" = "move-to-workspace 2"
 "Mod+Ctrl+3" = "move-to-workspace 3"
 "Mod+Ctrl+4" = "move-to-workspace 4"
 "Mod+Ctrl+5" = "move-to-workspace 5"
 "Mod+Ctrl+6" = "move-to-workspace 6"
-
-# agentwm's own keys that Plasma's took, moved to Mod+Alt.
-"Mod+Alt+S" = "set-layout scrolling"
-"Mod+Alt+T" = "set-layout master"
-"Mod+Alt+W" = "set-layout dwindle"
-"Mod+Alt+N" = "next-layout"
-"Mod+Alt+E" = "toggle-split"
-"Mod+Alt+D" = "master-count -1"
-"Mod+Alt+Z" = "undo"
-"Mod+Ctrl+Z" = "redo"
-"Mod+Alt+Up" = "focus-output-up"
-"Mod+Alt+Down" = "focus-output-down"
-"Mod+Alt+Page_Up" = "focus-workspace-previous"
-"Mod+Alt+Page_Down" = "focus-workspace-next"
+"Mod+Ctrl+7" = "move-to-workspace 7"
+"Mod+Ctrl+8" = "move-to-workspace 8"
+"Mod+Ctrl+9" = "move-to-workspace 9"
+"Mod+Shift+1" = "none"
+"Mod+Shift+2" = "none"
+"Mod+Shift+3" = "none"
+"Mod+Shift+4" = "none"
+"Mod+Shift+5" = "none"
+"Mod+Shift+6" = "none"
+"Mod+Shift+7" = "none"
+"Mod+Shift+8" = "none"
+"Mod+Shift+9" = "none"
