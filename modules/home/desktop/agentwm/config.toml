@@ -9,7 +9,11 @@ options = "grp:alt_shift_toggle"
 repeat_delay = 300
 repeat_rate = 40
 
+[input.touchpad]
+natural_scroll = true
+
 [input.mouse]
+natural_scroll = true
 accel_profile = "flat"
 accel_speed = 0.0
 
