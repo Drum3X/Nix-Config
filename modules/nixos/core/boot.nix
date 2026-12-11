@@ -14,7 +14,7 @@
     # while it starts still shows the menu, for older generations.
     loader.timeout = 0;
 
-    # Splash from the firmware's logo to SDDM. bgrt keeps the Acer logo on
+    # Splash from the firmware's logo to GDM. bgrt keeps the Acer logo on
     # screen, and the quiet flags keep kernel and systemd lines off it.
     plymouth.enable = true;
     consoleLogLevel = 3;

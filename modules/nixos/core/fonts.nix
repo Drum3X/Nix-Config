@@ -1,6 +1,6 @@
 { pkgs, ... }: {
-  # Plasma installs and picks its own fonts (Noto Sans, Hack); these only add
-  # scripts and emoji Noto Sans does not cover.
+  # GNOME brings its own UI fonts; these only add scripts and emoji they do
+  # not cover.
   fonts = {
     packages = with pkgs; [
       noto-fonts-cjk-sans

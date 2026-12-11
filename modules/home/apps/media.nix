@@ -17,8 +17,6 @@
   };
 
   home.packages = [
-    # KDE's video player; volume is in Plasma's own audio applet.
-    pkgs.haruna
     # YouTube Music client (formerly th-ch/youtube-music).
     pkgs.pear-desktop
     pkgs.qbittorrent

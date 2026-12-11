@@ -1,5 +1,5 @@
 {
-  description = "Drum3X's NixOS config (KDE Plasma desktop).";
+  description = "Drum3X's NixOS config (agentwm, GNOME as the fallback).";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -49,13 +49,6 @@
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Plasma settings (shortcuts, virtual desktops) from Home Manager.
-    plasma-manager = {
-      url = "github:nix-community/plasma-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
     };
   };
 

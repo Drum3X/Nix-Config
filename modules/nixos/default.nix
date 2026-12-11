@@ -16,7 +16,7 @@
     ./hardware/nvidia.nix
     ./hardware/power.nix
 
-    ./desktop/plasma.nix
+    ./desktop/gnome.nix
     ./desktop/agentwm.nix
     ./desktop/gaming.nix
 

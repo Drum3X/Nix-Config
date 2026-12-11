@@ -8,11 +8,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796985273,
-        "narHash": "sha256-ptSodwBjMyOjeUg1iG7SpvCJtm8E1KzL/hvj7pY7VFw=",
+        "lastModified": 1796988227,
+        "narHash": "sha256-czCwlk3JhRvEWYI+Yh3wTSDNF8mLY/oCz8T77h8aldg=",
         "owner": "Drum3X",
         "repo": "agentwm",
-        "rev": "2d3b9b61d0494bef8c339f6a8f205241766ad609",
+        "rev": "c136f88297e2b06f592bcbcc5569a0b3cb9c9a47",
         "type": "github"
       },
       "original": {
@@ -294,29 +294,6 @@
         "type": "github"
       }
     },
-    "plasma-manager": {
-      "inputs": {
-        "home-manager": [
-          "home-manager"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1785762349,
-        "narHash": "sha256-jZhZkzAwc7f3exzcTDJWP2WCAchCv0iNC3UF/QsahdQ=",
-        "owner": "nix-community",
-        "repo": "plasma-manager",
-        "rev": "a19a2a029fa180911bd89c554dca1616e10f4c1d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "plasma-manager",
-        "type": "github"
-      }
-    },
     "pre-commit": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -349,8 +326,7 @@
         "lanzaboote": "lanzaboote",
         "llm-agents": "llm-agents",
         "nix-index-database": "nix-index-database",
-        "nixpkgs": "nixpkgs_2",
-        "plasma-manager": "plasma-manager"
+        "nixpkgs": "nixpkgs_2"
       }
     },
     "rust-overlay": {

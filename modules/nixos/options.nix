@@ -26,7 +26,7 @@ in
       description = "sbctl's key directory (GUID, keys/) for this machine's firmware.";
     };
 
-    desktop.enable = mkEnableOption "the KDE Plasma desktop and SDDM";
+    desktop.enable = mkEnableOption "agentwm and GNOME, with GDM";
 
     gaming.enable = mkEnableOption "Steam, GameMode, Prism Launcher and Lunar Client";
 

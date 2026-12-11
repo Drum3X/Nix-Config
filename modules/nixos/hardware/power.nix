@@ -1,10 +1,10 @@
 { ... }: {
-  # Plasma turns on upower and power-profiles-daemon, and PowerDevil handles
-  # the lid, the backlight and, inside the session, the power key.
+  # GNOME turns on upower and power-profiles-daemon; its settings daemon
+  # handles the lid and the power key inside the GNOME session, logind
+  # everywhere else (agentwm, the login screen).
   services = {
     thermald.enable = true;
 
-    # At the SDDM screen, before PowerDevil runs.
     logind.settings.Login.HandlePowerKey = "suspend";
   };
 }
