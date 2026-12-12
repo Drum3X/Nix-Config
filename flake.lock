@@ -8,11 +8,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797073856,
-        "narHash": "sha256-ApI+8wtse4UUXlcYVyLXjvUAQVk9wFM6PwalR+i+8nU=",
+        "lastModified": 1797075321,
+        "narHash": "sha256-1WW2jHzTkvkJOyIZ6Il65A5EXscYA84k/+I4XZEY6oU=",
         "owner": "Drum3X",
         "repo": "agentwm",
-        "rev": "74b3baec87bb867dd23f8f6a5eb204c1270ca5ed",
+        "rev": "438740da0943a72cbb543b1cfe8305ed9cb6aa86",
         "type": "github"
       },
       "original": {
