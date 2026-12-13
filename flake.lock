@@ -8,15 +8,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1797165401,
-        "narHash": "sha256-/xGaMmFo/NDz9CcLgqhSx5DqFUaYtn2DBU4TZKeUXYI=",
+        "lastModified": 1797186179,
+        "narHash": "sha256-kfarIg2THfp0yNzEo/0JXfI7Kn/ysso+AMB+/9IvWDI=",
         "owner": "Drum3X",
         "repo": "agentwm",
-        "rev": "8402f6bf4c6afb1dd5a2051845a815b4ef788fc0",
+        "rev": "d6ebc98fa0c5f977c28440b66748b6bf3b7a40a1",
         "type": "github"
       },
       "original": {
         "owner": "Drum3X",
+        "ref": "liquidglass",
         "repo": "agentwm",
         "type": "github"
       }

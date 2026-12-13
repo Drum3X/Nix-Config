@@ -2,6 +2,9 @@
 # differs from agentwm's own defaults is here; `agentwm check-config` checks this file.
 # Every action has one key; "none" removes an agentwm default that would duplicate one here.
 
+# agentwm's own shell (liquidglass branch): for now a clock island on glass at the top.
+startup = ["agentwm-shell"]
+
 [input.keyboard]
 layout = "tr,us"
 options = "grp:alt_shift_toggle"

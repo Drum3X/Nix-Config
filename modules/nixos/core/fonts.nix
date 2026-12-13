@@ -8,6 +8,8 @@
       hack-font
       noto-fonts-cjk-sans
       noto-fonts-color-emoji
+      # The family Liquid Glass UI (and so agentwm's shell) sets its text in.
+      geist-font
     ];
 
     fontconfig.defaultFonts = {

@@ -34,7 +34,8 @@
     # agentwm (github.com/Drum3X/agentwm): the owner's tiling compositor that agents can
     # use; the "agentwm" login session.
     agentwm = {
-      url = "github:Drum3X/agentwm";
+      # The liquidglass branch while Liquid Glass UI is being brought in (L1–L5c), for trying it.
+      url = "github:Drum3X/agentwm/liquidglass";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
