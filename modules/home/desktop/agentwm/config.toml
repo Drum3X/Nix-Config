@@ -4,6 +4,8 @@
 
 # agentwm's own shell (liquidglass branch): for now a clock island on glass at the top.
 startup = ["agentwm-shell"]
+# agentwm's session programs without Waybar: the shell takes the top of the screen.
+session_startup = ["swaync", "agentwm-defaults hypridle", "agentwm-defaults polkit"]
 
 [input.keyboard]
 layout = "tr,us"
