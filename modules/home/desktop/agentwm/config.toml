@@ -21,6 +21,11 @@ outer_gap = 24
 # Mod+N / Mod+Shift+N go through these in this order; the others are not used.
 enabled = ["scrolling", "strip", "master", "dwindle", "monocle", "floating"]
 
+# The wallpapers, as the Plasma slideshow had them: one a minute, in a shuffled order.
+[background]
+image = "~/Pictures/Wallpapers"
+interval = 60
+
 [binds]
 # Programs
 "Mod+Q" = "spawn google-chrome-stable"
