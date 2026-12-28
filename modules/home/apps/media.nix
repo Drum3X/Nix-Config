@@ -20,5 +20,6 @@
     # YouTube Music client (formerly th-ch/youtube-music).
     pkgs.pear-desktop
     pkgs.qbittorrent
+    pkgs.stremio-linux-shell
   ];
 }
